@@ -1,0 +1,8 @@
+*.tar.gz
+*.tar.zst
+*.tgz
+*.rpm
+*.src.rpm
+ql-archives/
+rpmout*/
+.build-*

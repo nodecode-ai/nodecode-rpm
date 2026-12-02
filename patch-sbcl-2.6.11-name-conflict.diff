@@ -1,0 +1,11 @@
+--- a/src/organism/cells.lisp	2026-12-02 18:30:14.918224159 +0100
++++ b/src/organism/cells.lisp	2026-12-02 18:30:14.918482229 +0100
+@@ -564,7 +564,7 @@
+          (exported (sb-ext:name-conflict-datum condition))
+          (exporter (and (symbolp exported) (symbol-package exported)))
+          (local (remove exported (sb-ext:name-conflict-symbols condition))))
+-    (when (and (eq 'export (sb-ext:name-conflict-function condition)) exporter local)
++    (when (and (eq 'export (sb-impl::name-conflict-function condition)) exporter local)
+       (flet ((stray-p (symbol)
+                (and (eq (symbol-package symbol) package)
+                     (null (symbol-definition-kind symbol)))))
